@@ -2,3 +2,8 @@ streamlit
 plotly
 pandas
 numpy
+pyarrow
+matplotlib
+ipykernel
+nbformat
+nbclient
