@@ -1,5 +1,5 @@
 """
-Dashboard: COVID-19 no Brasil — Vacinação × Mortalidade e o contrafactual da antecipação.
+Dashboard: COVID-19 no Brasil — Vacinação ❌ Mortalidade e o contrafactual da antecipação.
 
 Rodar (a partir da raiz do projeto):
     venv/bin/streamlit run app.py
@@ -23,7 +23,7 @@ import counterfactual as cf  # noqa: E402
 from data_loader import (ARQ_SIVEP, CALENDARIO_VACINAL, FAIXAS_ETARIAS, INICIO_VACINACAO,  # noqa: E402
                          REGIOES, carregar_base, carregar_sivep, cfr_defasada)
 
-st.set_page_config(page_title="COVID-19: Vacinação × Mortalidade", layout="wide")
+st.set_page_config(page_title="COVID-19: Vacinação ❌ Mortalidade", layout="wide", page_icon="💉")
 
 N_BOOT = 100
 FAIXAS = list(FAIXAS_ETARIAS)
@@ -128,7 +128,7 @@ st.sidebar.caption("O filtro geográfico vale para as abas *Visão geral* e *Cas
 serie = base[(base["local"] == local)].set_index("data")
 serie_p = serie.loc[str(periodo[0]):str(periodo[1])]
 
-st.title("COVID-19 no Brasil: vacinação × mortalidade")
+st.title("COVID-19 no Brasil: Vacinação ❌ Mortalidade")
 st.caption("Fontes: wcota/covid19br, Brasil.IO, SIVEP-Gripe (OpenDataSUS) e Our World in Data · fev/2020–fev/2023")
 
 abas = st.tabs(["Visão geral", "Casos, óbitos e letalidade", "Faixas etárias", "O efeito Gama",
@@ -390,6 +390,11 @@ with abas[4]:
     if dias > 60:
         st.warning("Com mais de 60 dias, a vacinação começaria antes da aprovação das vacinas pela Anvisa (17/01/2021). "
                    "É um cenário hipotético, que supõe doses disponíveis.")
+
+# =============================================================================================
+# Meu portifólio / Landing page
+st.html('<br/><p>🌐 Conheça nosso trabalho em <strong><a href="https://inaciowagner.tech" target="_blank" rel="noopener noreferrer">inaciowagner.tech</a></strong> & Perfil no Github <strong><a href="https://github.com/inaciowagner" target="_blank" rel="noopener noreferrer">github.com/inaciowagner</a></strong></p>')
+# =============================================================================================
 
 # =============================================================================================
 # 6. Metodologia
