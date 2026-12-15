@@ -2,9 +2,7 @@
 
 Este projeto tem como objetivo analisar a evolução e a projeção da mortalidade por COVID-19 no Brasil **antes e depois do início da vacinação**, avaliando o impacto do avanço da imunização nas tendências de óbitos e na taxa de letalidade ao longo do tempo. Ao final, busca-se estimar, por meio de modelagem contrafactual, **quantas mortes poderiam ter sido evitadas** caso a campanha de vacinação tivesse sido antecipada em, pelo menos, **1 mês** (30 dias).
 
-**Dashboard interativo:** em breve no Streamlit Community Cloud.
-<!-- Quando o app for publicado, troque a linha acima por:
-**Dashboard interativo:** [abrir o app no Streamlit](https://ENDERECO-DO-APP.streamlit.app) -->
+**Dashboard interativo:** [covid-vacinacao.streamlit.app](https://covid-vacinacao.streamlit.app/)
 
 ---
 
