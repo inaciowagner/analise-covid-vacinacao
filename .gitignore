@@ -9,3 +9,6 @@ data/raw/*
 
 # Cache das estimativas do dashboard (regenerado automaticamente)
 data/processed/*.pkl
+
+# Briefing original do projeto (mantido só localmente)
+prompt.md
