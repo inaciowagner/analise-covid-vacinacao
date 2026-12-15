@@ -23,7 +23,7 @@ import counterfactual as cf  # noqa: E402
 from data_loader import (ARQ_SIVEP, CALENDARIO_VACINAL, FAIXAS_ETARIAS, INICIO_VACINACAO,  # noqa: E402
                          REGIOES, carregar_base, carregar_sivep, cfr_defasada)
 
-st.set_page_config(page_title="COVID-19: Vacinação ❌ Mortalidade", layout="wide", page_icon="💉")
+st.set_page_config(page_title="COVID-19: Vacinação ❌ Mortalidade", layout="wide", page_icon="💉", initial_sidebar_state="expanded")
 
 N_BOOT = 100
 FAIXAS = list(FAIXAS_ETARIAS)
