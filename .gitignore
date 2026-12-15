@@ -1,0 +1,11 @@
+# Ambiente
+venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Dados brutos: grandes (até 127 MB por arquivo) e reproduzíveis com `src/baixar_dados.py`
+data/raw/*
+!data/raw/MANIFESTO.json
+
+# Cache das estimativas do dashboard (regenerado automaticamente)
+data/processed/*.pkl

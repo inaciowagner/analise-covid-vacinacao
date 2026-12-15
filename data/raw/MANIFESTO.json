@@ -1,0 +1,51 @@
+{
+  "brasilio_caso_full.csv.gz": {
+    "url": "https://data.brasil.io/dataset/covid19/caso_full.csv.gz",
+    "descricao": "Brasil.IO — casos/óbitos por município e UF (boletins das secretarias estaduais)",
+    "baixado_em": "2026-12-15T00:58:41+00:00",
+    "bytes": 92436661,
+    "sha256": "dd60678588f09c46e867284887067e0a002a448e846aff3734374bfc19e87dd5"
+  },
+  "wcota_estados.csv": {
+    "url": "https://raw.githubusercontent.com/wcota/covid19br/master/cases-brazil-states.csv",
+    "descricao": "wcota/covid19br — casos, óbitos e doses aplicadas por UF",
+    "baixado_em": "2026-12-15T00:58:41+00:00",
+    "bytes": 5085317,
+    "sha256": "53e1113af720c6ca160dded4b53151b07bb2ddef91b3b07b4833a1be13c40c6c"
+  },
+  "owid_vacinacao.csv": {
+    "url": "https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/vaccinations/vaccinations.csv",
+    "descricao": "Our World in Data — vacinação por país (filtrar location == 'Brazil')",
+    "baixado_em": "2026-12-15T00:58:43+00:00",
+    "bytes": 14383688,
+    "sha256": "77b38bdbfe6c0745611991f00e54aa5fdf95cbab185a5528c84f18920385a8fb"
+  },
+  "sivep/INFLUD20.parquet": {
+    "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SRAG/2020/INFLUD20-23-03-2026.parquet",
+    "descricao": "SIVEP-Gripe 2020 — microdados de hospitalizações e óbitos por SRAG",
+    "baixado_em": "2026-12-15T01:07:09+00:00",
+    "bytes": 87148508,
+    "sha256": "371723b91c0e4de1ae4067c8a6ee04887430869fa8d3c561d4b9106fb89e0c0b"
+  },
+  "sivep/INFLUD21.parquet": {
+    "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SRAG/2021/INFLUD21-23-03-2026.parquet",
+    "descricao": "SIVEP-Gripe 2021 — microdados de hospitalizações e óbitos por SRAG",
+    "baixado_em": "2026-12-15T01:07:50+00:00",
+    "bytes": 127023754,
+    "sha256": "ecad01062f23715551a1e5e82fa1d9b28f0ea25e2c486a49518a15bf489ee790"
+  },
+  "sivep/INFLUD22.parquet": {
+    "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SRAG/2022/INFLUD22-23-03-2026.parquet",
+    "descricao": "SIVEP-Gripe 2022 — microdados de hospitalizações e óbitos por SRAG",
+    "baixado_em": "2026-12-15T01:07:55+00:00",
+    "bytes": 43750567,
+    "sha256": "93aab4d4ef3ad87250d0179935156329f02a3b6947341654c06c1be26e67b9f1"
+  },
+  "sivep/INFLUD23.parquet": {
+    "url": "https://s3.sa-east-1.amazonaws.com/ckan.saude.gov.br/SRAG/2023/INFLUD23-23-03-2026.parquet",
+    "descricao": "SIVEP-Gripe 2023 — microdados de hospitalizações e óbitos por SRAG",
+    "baixado_em": "2026-12-15T01:07:58+00:00",
+    "bytes": 22121151,
+    "sha256": "3adfca92884f4b213caaf81b1adf83e18416b19842c273a7e20c4ba9c9440070"
+  }
+}
