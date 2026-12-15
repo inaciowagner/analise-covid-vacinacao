@@ -163,11 +163,23 @@ FAIXAS_ETARIAS = {  # rótulo: (idade mínima, idade máxima)
     "70-79": (70, 79), "80-89": (80, 89), "90+": (90, 120),
 }
 
-# Início aproximado da vacinação de cada faixa (calendário nacional do PNI; os estados variaram algumas semanas).
-# Antes de 17/01/2021 não havia vacina; idosos institucionalizados e profissionais de saúde vieram primeiro.
+# Data de referência ("ponto zero") da vacinação de cada faixa etária, conferida em dez/2026 com:
+#   - Informes Técnicos do PNI/Ministério da Saúde: 3º (23/02/2021, 5ª pauta: 85-89 a 100% e 80-84 a 24%)
+#     e 14º (16ª pauta, fim de abr/2021: 65-69 a 100%; 60-64 de 2,4% a 100% entre a 13ª e a 16ª pauta;
+#     depois comorbidades 55-59 e população geral por idade decrescente)
+#     https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/c/covid-19/informes-tecnicos/2021
+#   - Documento Técnico da SES-SP (31ª atualização, 21/12/2021), com o início de cada idade em SP.
+# Os informes só definem a distribuição de doses; o início em cada idade foi decidido pelos estados.
+# Regra: data em que cerca de METADE da faixa já tinha sido chamada no cronograma de SP (cada faixa
+# levou de 2 a 6 semanas para ser chamada inteira), coerente com a ordem e as pautas nacionais.
+#   90+ 08/02 (SP: 08/02) · 80-89 22/02 (85-89 em 12/02, 80-84 em 27/02) · 70-79 15/03 (77-79 em 03/03 ... 70-71 em 27/03)
+#   60-69 12/04 (69 em 27/03 ... 60-62 em 06/05) · 40-59 01/06 (comorbidades 55-59 em 12/05; geral 50-59 em 16/06, 40-42 em 30/06)
+#   20-39 15/07 (37-39 em 08/07 ... 30-34 em 19/07) · 0-19 30/08 (15-17 em SP; MS recomendou 12-17 a partir de 15/09/2021;
+#   crianças de 5 a 11 anos só a partir de jan/2022). 40-59 é a data mais incerta (comorbidades × público geral).
+# Sensibilidade (notebook 03, seção 7): com as datas de SP o cenário moderado vai de 37,5 mil para cerca de 34,5 mil.
 CALENDARIO_VACINAL = {
     "90+": "2021-02-08", "80-89": "2021-02-22", "70-79": "2021-03-15",
-    "60-69": "2021-04-12", "40-59": "2021-06-01", "20-39": "2021-07-15", "0-19": "2021-08-20",
+    "60-69": "2021-04-12", "40-59": "2021-06-01", "20-39": "2021-07-15", "0-19": "2021-08-30",
 }
 CALENDARIO_VACINAL = {k: pd.Timestamp(v) for k, v in CALENDARIO_VACINAL.items()}
 

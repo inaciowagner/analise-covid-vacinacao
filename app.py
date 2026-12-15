@@ -238,9 +238,12 @@ with abas[2]:
         st.plotly_chart(layout(fig, title="Razão de óbitos 80+ ÷ 40–59 (MM 3 semanas)"), width="stretch")
     with c2:
         calendario = pd.DataFrame({"Faixa": list(CALENDARIO_VACINAL),
-                                   "Início aproximado da vacinação": [d.strftime("%d/%m/%Y") for d in CALENDARIO_VACINAL.values()]})
-        st.markdown("**Calendário vacinal por idade (aproximado)**")
+                                   "Início de referência": [d.strftime("%d/%m/%Y") for d in CALENDARIO_VACINAL.values()]})
+        st.markdown("**Calendário vacinal por idade**")
         st.dataframe(calendario, hide_index=True, width="stretch")
+        st.caption("Data em que cerca de metade da faixa já tinha sido chamada, segundo o cronograma da SES-SP, "
+                   "conferida com os Informes Técnicos do PNI. Os estados variaram algumas semanas. "
+                   "Crianças de 5 a 11 anos só começaram em janeiro de 2022.")
         st.info("**Leitura:** a razão cai de cerca de 1,5 para cerca de 0,3 na onda Gama e volta a subir quando os 40–59 se vacinam. "
                 "Mas a queda **começa antes** de a vacina dos idosos fazer efeito. A aba *O efeito Gama* mostra por quê.")
 
@@ -427,7 +430,7 @@ with abas[5]:
 | Sem efeito indireto (menos transmissão) | o ganho real seria **maior** |
 | A proteção não diminui até nov/2021 | superestima o efeito da vacinação real no 2º semestre; pouco efeito na antecipação |
 | Só óbitos hospitalizados (SIVEP, ~97% dos boletins) e faixas de 40+ | subestima um pouco |
-| Calendário por idade aproximado; estados variaram algumas semanas | incerteza adicional não quantificada |
+| Calendário por idade conferido com os informes do PNI e o cronograma de SP; os estados variaram algumas semanas | testado: com as datas de SP, o cenário moderado vai de 37,5 mil para cerca de 34,5 mil (notebook 03, seção 7) |
 
 Detalhes e todos os testes: `notebooks/02_vacinacao_mortalidade.ipynb` e `notebooks/03_modelagem_contrafactual.ipynb`.
 """)

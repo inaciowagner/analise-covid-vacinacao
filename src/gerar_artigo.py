@@ -1,26 +1,20 @@
 """
-Gera o artigo "Trinta dias antes" nas duas versões, a partir dos notebooks e da base do SIVEP:
-
-  - artigo_vacinacao_antecipada.odt  : versão para editor de texto (LibreOffice)
-  - artigo_vacinacao_antecipada.html : versão para publicação na web (CSS editorial, abertura animada)
+Gera o artigo "Trinta dias antes" (artigo_vacinacao_antecipada.html), a versão para publicação na web,
+a partir dos notebooks e da base do SIVEP.
 
 Etapas: (1) extrai as figuras já renderizadas dos notebooks 02 e 03; (2) monta o HTML-base com o
-texto e converte para ODT com o LibreOffice; (3) calcula os dados da abertura (calendário vacinal e
-óbitos semanais de 40+) e (4) gera a versão web.
+texto e as figuras embutidas; (3) calcula os dados da abertura (calendário vacinal e óbitos semanais
+de 40+) e (4) gera a versão web, com CSS editorial e abertura animada.
 
 Uso (a partir da raiz do projeto):
-    venv/bin/python src/gerar_artigo.py            # gera ODT e HTML
-    venv/bin/python src/gerar_artigo.py --sem-odt  # só o HTML (não precisa do LibreOffice)
+    venv/bin/python src/gerar_artigo.py
 
 Para mudar o TEXTO, edite html_base(); para mudar o VISUAL, edite html_web() (CSS na variável CSS).
 Os notebooks precisam estar executados (as figuras vêm das saídas salvas neles).
 """
 
-import argparse
 import base64
 import re
-import shutil
-import subprocess
 import sys
 import tempfile
 from datetime import date, timedelta
@@ -32,7 +26,6 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 from data_loader import CALENDARIO_VACINAL, carregar_sivep  # noqa: E402
 
-SAIDA_ODT = RAIZ / "artigo_vacinacao_antecipada.odt"
 SAIDA_HTML = RAIZ / "artigo_vacinacao_antecipada.html"
 
 # Figura do artigo → (notebook, trecho único do código da célula que a desenha)
@@ -65,7 +58,7 @@ def dados_abertura() -> dict:
 
 
 def html_base(D: Path) -> str:
-    """HTML-base do artigo (texto + figuras embutidas), usado para gerar o ODT."""
+    """HTML-base do artigo: o texto e as figuras embutidas, com marcação simples."""
     def img(nome, legenda, largura=16):
         b64 = base64.b64encode((D / nome).read_bytes()).decode()
         return (f'<p class="fig"><img src="data:image/png;base64,{b64}" style="width:{largura}cm"></p>'
@@ -167,7 +160,7 @@ def html_base(D: Path) -> str:
 
     <p>Ele também ignora o efeito indireto: vacinar mais cedo reduziria a transmissão e, com ela, os óbitos de quem ainda não estava vacinado. Por isso, as estimativas tendem a ser um piso.</p>
 
-    <p>Só entram óbitos de pacientes hospitalizados registrados no SIVEP-Gripe, que somam 97% dos óbitos dos boletins no período, e só as faixas de 40 anos ou mais, que concentram cerca de 94% das mortes. As datas de início da vacinação por faixa seguem o calendário nacional de forma aproximada, e os estados variaram algumas semanas. O ajuste pela Gama depende de estados usados como controle, e o Amazonas, o mais informativo deles, tem uma série ruidosa fora das ondas. A proteção estimada também não diminui com o tempo dentro do modelo, o que superestima o efeito da vacinação real no fim de 2021, mas pesa pouco na comparação de 30 dias.</p>
+    <p>Só entram óbitos de pacientes hospitalizados registrados no SIVEP-Gripe, que somam 97% dos óbitos dos boletins no período, e só as faixas de 40 anos ou mais, que concentram cerca de 94% das mortes. As datas de início da vacinação por faixa foram conferidas com os informes técnicos do Programa Nacional de Imunizações e com o cronograma de São Paulo, mas os estados variaram algumas semanas. Trocá-las pelas datas exatas de São Paulo muda pouco o resultado: o cenário moderado passa de 37,5 mil para cerca de 34,5 mil óbitos evitados. O ajuste pela Gama depende de estados usados como controle, e o Amazonas, o mais informativo deles, tem uma série ruidosa fora das ondas. A proteção estimada também não diminui com o tempo dentro do modelo, o que superestima o efeito da vacinação real no fim de 2021, mas pesa pouco na comparação de 30 dias.</p>
 
     <h2>Uma janela de oito semanas</h2>
 
@@ -175,7 +168,7 @@ def html_base(D: Path) -> str:
 
     <p>O segundo resultado é metodológico. A comparação entre faixas etárias, que parecia a evidência mais limpa do efeito da vacina, carregava o efeito de uma variante que mudou o perfil de idade dos mortos. Sem o teste com estados onde a Gama chegou antes da vacina, a análise teria atribuído à vacinação nos idosos um efeito duas a quatro vezes maior. Cruzar estes resultados com dados de vigilância genômica por estado permitiria medir a chegada da Gama diretamente, em vez de inferi-la da mortalidade.</p>
 
-    <p class="box"><b>Dados e métodos.</b> Fontes públicas: wcota/covid19br (casos, óbitos e doses por estado), Brasil.IO (população), SIVEP-Gripe/OpenDataSUS (hospitalizações e óbitos por idade) e Our World in Data (validação da vacinação). Desenho: diferença-em-diferenças por faixa etária, com fator da variante Gama variável no tempo, curvas de proteção estimadas por faixa e intervalos de confiança por bootstrap paramétrico. A análise completa está em notebooks Jupyter e em um painel interativo em Streamlit, que permite simular antecipações de 15 a 90 dias.</p>
+    <p class="box"><b>Dados e métodos.</b> Fontes públicas: wcota/covid19br (casos, óbitos e doses por estado), Brasil.IO (população), SIVEP-Gripe/OpenDataSUS (hospitalizações e óbitos por idade) e Our World in Data (validação da vacinação); calendário vacinal por idade conferido com os Informes Técnicos do PNI e o cronograma da Secretaria da Saúde de São Paulo. Desenho: diferença-em-diferenças por faixa etária, com fator da variante Gama variável no tempo, curvas de proteção estimadas por faixa e intervalos de confiança por bootstrap paramétrico. A análise completa está em notebooks Jupyter e em um painel interativo em Streamlit, que permite simular antecipações de 15 a 90 dias.</p>
 
     </body></html>"""
     return html
@@ -269,7 +262,7 @@ def html_web(fonte: str, dados: dict) -> str:
 
     legenda_hero = ('<figcaption><span class="chave"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" class="ant"/></svg>'
                     ' início 30 dias antes</span><span class="chave"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" class="real"/></svg>'
-                    ' início real (calendário nacional, datas aproximadas)</span></figcaption>')
+                    ' início real (metade da faixa chamada; cronograma de SP conferido com os informes do PNI)</span></figcaption>')
 
     # ------------------------------------------------------------------------------------------
     CSS = r"""
@@ -424,28 +417,11 @@ def html_web(fonte: str, dados: dict) -> str:
     return html
 
 
-def converter_odt(html_base_path: Path, destino: Path) -> None:
-    soffice = shutil.which("soffice") or shutil.which("libreoffice")
-    if not soffice:
-        raise RuntimeError("LibreOffice (soffice) não encontrado — instale-o ou use --sem-odt")
-    subprocess.run([soffice, "--headless", "--convert-to", "odt:writer8", "--outdir", str(html_base_path.parent),
-                    str(html_base_path)], check=True, capture_output=True)
-    shutil.copy(html_base_path.with_suffix(".odt"), destino)
-
-
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--sem-odt", action="store_true", help="gera só a versão web (HTML)")
-    args = parser.parse_args()
-
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
         extrair_figuras(tmp)
         base = html_base(tmp)
-        (tmp / "artigo.html").write_text(base, encoding="utf-8")
-        if not args.sem_odt:
-            converter_odt(tmp / "artigo.html", SAIDA_ODT)
-            print(f"ODT:  {SAIDA_ODT.relative_to(RAIZ)}")
         SAIDA_HTML.write_text(html_web(base, dados_abertura()), encoding="utf-8")
         print(f"HTML: {SAIDA_HTML.relative_to(RAIZ)}")
     return 0

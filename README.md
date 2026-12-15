@@ -66,7 +66,7 @@ python -m venv venv && venv/bin/pip install -r requirements.txt
 venv/bin/python src/baixar_dados.py    # baixa os dados brutos para data/raw/ (~400 MB; use --sem-sivep para pular os microdados)
 venv/bin/python src/data_loader.py     # gera as bases tratadas em data/processed/
 venv/bin/streamlit run app.py          # abre o dashboard (a 1ª execução estima o modelo em ~30 s e guarda em cache)
-venv/bin/python src/gerar_artigo.py    # gera o artigo em ODT e HTML a partir dos notebooks executados (--sem-odt dispensa o LibreOffice)
+venv/bin/python src/gerar_artigo.py    # gera o artigo em HTML a partir dos notebooks executados
 ```
 
 Estrutura atual:
@@ -81,7 +81,7 @@ Estrutura atual:
 │   ├── baixar_dados.py                    # download com validação e manifesto (SHA-256)
 │   ├── data_loader.py                     # limpeza, médias móveis, taxas por 100 mil, agregação do SIVEP
 │   ├── counterfactual.py                  # motor do contrafactual (diferença-em-diferenças por faixa etária)
-│   └── gerar_artigo.py                    # gera artigo_vacinacao_antecipada.odt e .html
+│   └── gerar_artigo.py                    # gera artigo_vacinacao_antecipada.html
 ├── analise.ipynb                          # EDA inicial (Areia Branca/RN)
 └── app.py                                 # dashboard Streamlit + Plotly
 ```

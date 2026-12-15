@@ -184,7 +184,7 @@
           <g class="antecipa"><circle class="ant" cx="640.3" cy="334" r="6.5"><title>Início antecipado: 02/05/2021</title></circle></g>
         </g>
     </svg></div>
-          <figcaption><span class="chave"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" class="ant"/></svg> início 30 dias antes</span><span class="chave"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" class="real"/></svg> início real (calendário nacional, datas aproximadas)</span></figcaption>
+          <figcaption><span class="chave"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" class="ant"/></svg> início 30 dias antes</span><span class="chave"><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" class="real"/></svg> início real (metade da faixa chamada; cronograma de SP conferido com os informes do PNI)</span></figcaption>
         </figure>
       </header>
     
@@ -266,7 +266,7 @@
 
     <p>Ele também ignora o efeito indireto: vacinar mais cedo reduziria a transmissão e, com ela, os óbitos de quem ainda não estava vacinado. Por isso, as estimativas tendem a ser um piso.</p>
 
-    <p>Só entram óbitos de pacientes hospitalizados registrados no SIVEP-Gripe, que somam 97% dos óbitos dos boletins no período, e só as faixas de 40 anos ou mais, que concentram cerca de 94% das mortes. As datas de início da vacinação por faixa seguem o calendário nacional de forma aproximada, e os estados variaram algumas semanas. O ajuste pela Gama depende de estados usados como controle, e o Amazonas, o mais informativo deles, tem uma série ruidosa fora das ondas. A proteção estimada também não diminui com o tempo dentro do modelo, o que superestima o efeito da vacinação real no fim de 2021, mas pesa pouco na comparação de 30 dias.</p>
+    <p>Só entram óbitos de pacientes hospitalizados registrados no SIVEP-Gripe, que somam 97% dos óbitos dos boletins no período, e só as faixas de 40 anos ou mais, que concentram cerca de 94% das mortes. As datas de início da vacinação por faixa foram conferidas com os informes técnicos do Programa Nacional de Imunizações e com o cronograma de São Paulo, mas os estados variaram algumas semanas. Trocá-las pelas datas exatas de São Paulo muda pouco o resultado: o cenário moderado passa de 37,5 mil para cerca de 34,5 mil óbitos evitados. O ajuste pela Gama depende de estados usados como controle, e o Amazonas, o mais informativo deles, tem uma série ruidosa fora das ondas. A proteção estimada também não diminui com o tempo dentro do modelo, o que superestima o efeito da vacinação real no fim de 2021, mas pesa pouco na comparação de 30 dias.</p>
 
     <h2>Uma janela de oito semanas</h2>
 
@@ -274,7 +274,7 @@
 
     <p>O segundo resultado é metodológico. A comparação entre faixas etárias, que parecia a evidência mais limpa do efeito da vacina, carregava o efeito de uma variante que mudou o perfil de idade dos mortos. Sem o teste com estados onde a Gama chegou antes da vacina, a análise teria atribuído à vacinação nos idosos um efeito duas a quatro vezes maior. Cruzar estes resultados com dados de vigilância genômica por estado permitiria medir a chegada da Gama diretamente, em vez de inferi-la da mortalidade.</p>
 
-    <aside class="metodos" aria-label="Dados e métodos"><h2>Dados e métodos</h2><p> Fontes públicas: wcota/covid19br (casos, óbitos e doses por estado), Brasil.IO (população), SIVEP-Gripe/OpenDataSUS (hospitalizações e óbitos por idade) e Our World in Data (validação da vacinação). Desenho: diferença-em-diferenças por faixa etária, com fator da variante Gama variável no tempo, curvas de proteção estimadas por faixa e intervalos de confiança por bootstrap paramétrico. A análise completa está em notebooks Jupyter e em um painel interativo em Streamlit, que permite simular antecipações de 15 a 90 dias.</p></aside>
+    <aside class="metodos" aria-label="Dados e métodos"><h2>Dados e métodos</h2><p> Fontes públicas: wcota/covid19br (casos, óbitos e doses por estado), Brasil.IO (população), SIVEP-Gripe/OpenDataSUS (hospitalizações e óbitos por idade) e Our World in Data (validação da vacinação); calendário vacinal por idade conferido com os Informes Técnicos do PNI e o cronograma da Secretaria da Saúde de São Paulo. Desenho: diferença-em-diferenças por faixa etária, com fator da variante Gama variável no tempo, curvas de proteção estimadas por faixa e intervalos de confiança por bootstrap paramétrico. A análise completa está em notebooks Jupyter e em um painel interativo em Streamlit, que permite simular antecipações de 15 a 90 dias.</p></aside>
 
     
     </article>
