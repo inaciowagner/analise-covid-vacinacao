@@ -1,6 +1,4 @@
-# Dependências do dashboard (app.py), as únicas que o Streamlit Community Cloud instala.
-# Para os notebooks e os scripts de dados, use requirements-dev.txt.
-streamlit==1.68.0
-plotly==7.2.0
-pandas==3.1.2
-numpy==2.5.5
+streamlit
+plotly
+pandas
+numpy
