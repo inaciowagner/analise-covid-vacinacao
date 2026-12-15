@@ -53,7 +53,8 @@ Para estimar as vidas que poderiam ter sido salvas com a antecipação do calend
 │   ├── 01_eda_limpeza.ipynb
 │   └── 02_modelagem_contrafactual.ipynb
 ├── app.py              # Aplicação principal em Streamlit
-├── requirements.txt    # Dependências do projeto
+├── requirements.txt    # Dependências do dashboard (usadas pelo Streamlit Community Cloud)
+├── requirements-dev.txt  # Ambiente completo: dados, notebooks e artigo
 └── README.md           # Documentação e objetivos do estudo
 ```
 ---
@@ -61,13 +62,17 @@ Para estimar as vidas que poderiam ter sido salvas com a antecipação do calend
 ## Como executar
 
 ```bash
-python -m venv venv && venv/bin/pip install -r requirements.txt
+python -m venv venv && venv/bin/pip install -r requirements-dev.txt
 
 venv/bin/python src/baixar_dados.py    # baixa os dados brutos para data/raw/ (~400 MB; use --sem-sivep para pular os microdados)
 venv/bin/python src/data_loader.py     # gera as bases tratadas em data/processed/
 venv/bin/streamlit run app.py          # abre o dashboard (a 1ª execução estima o modelo em ~30 s e guarda em cache)
 venv/bin/python src/gerar_artigo.py    # gera o artigo em HTML a partir dos notebooks executados
 ```
+
+Para ver só o dashboard, basta `pip install -r requirements.txt`: as bases tratadas de `data/processed/` já estão no repositório.
+No **Streamlit Community Cloud**, aponte para este repositório, branch `main` e arquivo `app.py`. A primeira abertura leva cerca de 30 s,
+porque o modelo é estimado e guardado em cache.
 
 Estrutura atual:
 
