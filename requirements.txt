@@ -1,9 +1,8 @@
-streamlit
-plotly
-pandas
-numpy
-pyarrow
-matplotlib
-ipykernel
-nbformat
-nbclient
+# Dependências do dashboard (app.py), as únicas que o Streamlit Community Cloud instala.
+# Versões mínimas, e não fixas, para instalar em qualquer Python oferecido pelo servidor.
+# Testado em Python 3.12 nas versões mínimas abaixo e nas mais novas (dez/2026).
+# Para os notebooks e os scripts de dados, use requirements-dev.txt.
+streamlit>=1.51   # 1.51 é a primeira que aceita width="stretch" em st.plotly_chart
+plotly>=5.24
+pandas>=2.2
+numpy>=2.0        # o pyarrow atual (dependência do Streamlit) exige NumPy 2
